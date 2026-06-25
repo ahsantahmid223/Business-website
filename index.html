@@ -1,0 +1,1120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aurora Luxe Cleaning | Luxury House Cleaning in NYC</title>
+  <meta name="description" content="Luxury house cleaning in NYC. Premium service, meticulous standards, and tailored care for your home." />
+  <style>
+    :root{
+      --bg: #07070a;
+      --panel: rgba(255,255,255,.06);
+      --panel2: rgba(255,255,255,.08);
+      --text: rgba(255,255,255,.92);
+      --muted: rgba(255,255,255,.68);
+      --line: rgba(255,255,255,.12);
+      --gold: #D6B46A;
+      --gold2: #F2D59A;
+      --accent: #9EE7FF;
+      --shadow: 0 16px 50px rgba(0,0,0,.45);
+      --radius: 18px;
+      --radius2: 26px;
+      --max: 1120px;
+      --font: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+    }
+    *{ box-sizing: border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0;
+      font-family: var(--font);
+      background:
+        radial-gradient(1000px 600px at 20% -10%, rgba(214,180,106,.18), transparent 60%),
+        radial-gradient(900px 550px at 100% 0%, rgba(158,231,255,.14), transparent 55%),
+        radial-gradient(700px 500px at 10% 90%, rgba(255,255,255,.06), transparent 60%),
+        linear-gradient(180deg, #07070a 0%, #050507 100%);
+      color: var(--text);
+      overflow-x:hidden;
+    }
+    a{ color: inherit; text-decoration: none; }
+    .container{ width: min(var(--max), calc(100% - 40px)); margin:0 auto; }
+
+    /* Top nav */
+    .topbar{
+      position: sticky; top:0; z-index:50;
+      backdrop-filter: blur(14px);
+      background: rgba(7,7,10,.55);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      padding: 14px 0;
+      gap: 16px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:12px;
+      font-weight: 800; letter-spacing: .2px;
+    }
+    .logo{
+      width: 38px; height: 38px; border-radius: 14px;
+      background: radial-gradient(circle at 30% 30%, rgba(242,213,154,.9), rgba(214,180,106,.2) 55%, rgba(255,255,255,.06) 100%);
+      border: 1px solid rgba(214,180,106,.35);
+      box-shadow: 0 10px 30px rgba(214,180,106,.15);
+      display:flex; align-items:center; justify-content:center;
+      position: relative;
+      overflow:hidden;
+    }
+    .logo::after{
+      content:"";
+      position:absolute; inset:-30%;
+      background: linear-gradient(120deg, transparent 0%, rgba(255,255,255,.25) 30%, transparent 60%);
+      transform: rotate(20deg);
+      animation: shimmer 6s ease-in-out infinite;
+    }
+    @keyframes shimmer{
+      0%, 100%{ transform: translateX(-20%) rotate(20deg); opacity:.35; }
+      50%{ transform: translateX(20%) rotate(20deg); opacity:.7; }
+    }
+    .brand small{
+      display:block; font-weight:600; color: var(--muted); letter-spacing: .3px; margin-top:2px;
+    }
+    .navlinks{
+      display:flex; gap: 18px; align-items:center;
+    }
+    .navlinks a{
+      font-size: 14px;
+      color: var(--muted);
+      padding: 8px 10px;
+      border-radius: 12px;
+      transition: .2s ease;
+    }
+    .navlinks a:hover{ color: var(--text); background: rgba(255,255,255,.06); }
+
+    .cta{
+      display:flex; gap: 10px; align-items:center;
+    }
+    .pill{
+      border:1px solid rgba(214,180,106,.35);
+      background: linear-gradient(180deg, rgba(214,180,106,.18), rgba(214,180,106,.06));
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 14px;
+      box-shadow: 0 12px 40px rgba(214,180,106,.10);
+      transition: transform .2s ease, box-shadow .2s ease;
+      white-space:nowrap;
+    }
+    .pill:hover{
+      transform: translateY(-1px);
+      box-shadow: 0 18px 60px rgba(214,180,106,.18);
+    }
+    .ghost{
+      padding: 10px 12px;
+      border-radius: 999px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      color: var(--muted);
+      font-weight: 650;
+      font-size: 14px;
+    }
+
+    /* Mobile nav */
+    .hamburger{
+      display:none;
+      width: 44px; height: 44px;
+      border-radius: 14px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      color: var(--text);
+      align-items:center; justify-content:center;
+      cursor:pointer;
+    }
+    .mobileMenu{
+      display:none;
+      padding: 0 0 14px;
+    }
+    .mobileMenu .menuInner{
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      border-radius: var(--radius);
+      padding: 12px;
+    }
+    .mobileMenu a{
+      display:block;
+      padding: 12px 12px;
+      border-radius: 14px;
+      color: var(--muted);
+      border:1px solid transparent;
+      transition: .2s ease;
+      margin-bottom: 6px;
+      font-weight: 650;
+    }
+    .mobileMenu a:hover{
+      color: var(--text);
+      background: rgba(255,255,255,.06);
+      border-color: rgba(255,255,255,.10);
+    }
+    .mobileMenu .row{
+      display:flex; gap: 10px; margin-top: 10px; flex-wrap:wrap;
+    }
+
+    /* Hero */
+    .hero{
+      position: relative;
+      padding: 64px 0 34px;
+    }
+    .heroGrid{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 22px;
+      align-items: center;
+    }
+    .eyebrow{
+      display:inline-flex; align-items:center; gap:10px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(214,180,106,.35);
+      background: rgba(214,180,106,.10);
+      color: rgba(242,213,154,.95);
+      font-weight: 750;
+      font-size: 13px;
+      letter-spacing: .2px;
+    }
+    .dot{
+      width: 9px; height: 9px; border-radius: 999px;
+      background: var(--gold);
+      box-shadow: 0 0 0 6px rgba(214,180,106,.18);
+    }
+    h1{
+      margin: 14px 0 12px;
+      font-size: clamp(34px, 4vw, 54px);
+      line-height: 1.05;
+      letter-spacing: -.7px;
+    }
+    .lead{
+      margin: 0 0 22px;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.7;
+      max-width: 56ch;
+    }
+    .heroActions{
+      display:flex; gap: 12px; flex-wrap:wrap; align-items:center;
+    }
+    .primary{
+      background: linear-gradient(180deg, rgba(214,180,106,.95), rgba(214,180,106,.62));
+      border: 1px solid rgba(242,213,154,.55);
+      color: #101010;
+      padding: 13px 16px;
+      border-radius: 14px;
+      font-weight: 850;
+      letter-spacing: .2px;
+      box-shadow: 0 18px 60px rgba(214,180,106,.18);
+      transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+    }
+    .primary:hover{
+      transform: translateY(-1px);
+      filter: saturate(1.05);
+      box-shadow: 0 24px 80px rgba(214,180,106,.26);
+    }
+    .heroMeta{
+      display:flex; gap: 14px; flex-wrap:wrap;
+      margin-top: 18px;
+      color: var(--muted);
+      font-weight: 650;
+    }
+    .metaCard{
+      padding: 10px 12px;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      display:flex; gap: 10px; align-items:center;
+    }
+    .icon{
+      width: 28px; height: 28px; border-radius: 12px;
+      background: rgba(158,231,255,.12);
+      border: 1px solid rgba(158,231,255,.25);
+      display:flex; align-items:center; justify-content:center;
+      color: var(--accent);
+      font-size: 14px;
+    }
+
+    /* Hero side card */
+    .sideCard{
+      border-radius: var(--radius2);
+      background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.04));
+      border: 1px solid rgba(255,255,255,.12);
+      box-shadow: var(--shadow);
+      padding: 18px;
+      position: relative;
+      overflow:hidden;
+    }
+    .sideCard::before{
+      content:"";
+      position:absolute; inset:-2px;
+      background: radial-gradient(500px 240px at 20% 0%, rgba(214,180,106,.28), transparent 55%),
+                  radial-gradient(360px 240px at 100% 10%, rgba(158,231,255,.20), transparent 60%);
+      pointer-events:none;
+      opacity:.75;
+    }
+    .sideCard > *{ position:relative; z-index:1; }
+
+    .quoteTitle{
+      display:flex; align-items:center; justify-content:space-between; gap: 12px;
+      margin-bottom: 12px;
+    }
+    .badge{
+      font-size: 12px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      border:1px solid rgba(158,231,255,.28);
+      background: rgba(158,231,255,.08);
+      color: rgba(158,231,255,.95);
+      font-weight: 800;
+      letter-spacing:.2px;
+      white-space:nowrap;
+    }
+    .quote{
+      margin: 8px 0 14px;
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 14px;
+    }
+    .formGrid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .field{
+      display:flex; flex-direction:column; gap: 6px;
+    }
+    label{
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    input, select, textarea{
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 14px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.20);
+      color: var(--text);
+      outline:none;
+      transition: .2s ease;
+      font-family: var(--font);
+    }
+    input:focus, select:focus, textarea:focus{
+      border-color: rgba(214,180,106,.45);
+      box-shadow: 0 0 0 4px rgba(214,180,106,.12);
+    }
+    textarea{ min-height: 96px; resize: vertical; grid-column: 1 / -1; }
+    .formActions{
+      display:flex; gap: 10px; align-items:center; flex-wrap:wrap;
+      margin-top: 6px;
+    }
+    .smallNote{
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    /* Sections */
+    section{ padding: 44px 0; }
+    .sectionHead{
+      display:flex; align-items:flex-end; justify-content:space-between; gap: 18px; flex-wrap:wrap;
+      margin-bottom: 18px;
+    }
+    .sectionHead h2{
+      margin:0;
+      font-size: 26px;
+      letter-spacing: -.4px;
+    }
+    .sectionHead p{
+      margin:0;
+      color: var(--muted);
+      line-height: 1.6;
+      max-width: 62ch;
+    }
+    .grid3{ display:grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .grid2{ display:grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+
+    /* Cards */
+    .card{
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.10);
+      padding: 16px;
+      transition: transform .2s ease, border-color .2s ease, background .2s ease;
+      min-height: 170px;
+    }
+    .card:hover{
+      transform: translateY(-2px);
+      border-color: rgba(214,180,106,.28);
+      background: rgba(255,255,255,.055);
+    }
+    .cardTop{
+      display:flex; align-items:flex-start; justify-content:space-between; gap: 10px;
+      margin-bottom: 10px;
+    }
+    .card h3{
+      margin: 0;
+      font-size: 16px;
+      letter-spacing: -.2px;
+    }
+    .card p{
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 14px;
+    }
+    .tag{
+      font-size: 12px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      color: rgba(255,255,255,.75);
+      font-weight: 800;
+      white-space:nowrap;
+    }
+    .list{
+      margin: 12px 0 0;
+      padding:0; list-style:none;
+      display:flex; flex-wrap:wrap; gap: 8px;
+    }
+    .list li{
+      padding: 8px 10px;
+      border-radius: 999px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(0,0,0,.16);
+      color: rgba(255,255,255,.75);
+      font-size: 12px;
+      font-weight: 750;
+    }
+
+    /* Pricing */
+    .pricingWrap{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      align-items: stretch;
+    }
+    .priceCard{
+      border-radius: var(--radius2);
+      padding: 18px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      box-shadow: 0 10px 40px rgba(0,0,0,.35);
+      position:relative;
+      overflow:hidden;
+      min-height: 320px;
+    }
+    .priceCard.featured{
+      border-color: rgba(214,180,106,.45);
+      background: linear-gradient(180deg, rgba(214,180,106,.14), rgba(255,255,255,.03));
+    }
+    .priceCard::after{
+      content:"";
+      position:absolute; inset:-2px;
+      background: radial-gradient(460px 240px at 20% 0%, rgba(214,180,106,.22), transparent 55%),
+                  radial-gradient(380px 220px at 100% 10%, rgba(158,231,255,.16), transparent 60%);
+      opacity:.55;
+      pointer-events:none;
+    }
+    .priceCard > *{ position:relative; z-index:1; }
+    .priceHead{
+      display:flex; align-items:center; justify-content:space-between; gap: 10px;
+      margin-bottom: 10px;
+    }
+    .priceTitle{
+      display:flex; flex-direction:column; gap: 3px;
+    }
+    .priceTitle strong{ font-size: 16px; letter-spacing: -.2px; }
+    .priceTitle span{ color: var(--muted); font-size: 13px; }
+    .price{
+      font-size: 34px;
+      font-weight: 950;
+      letter-spacing: -1px;
+      margin: 12px 0 6px;
+    }
+    .price small{
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 800;
+    }
+    .divider{ height:1px; background: rgba(255,255,255,.10); margin: 12px 0; }
+    .checklist{
+      list-style:none; padding:0; margin: 0;
+      display:flex; flex-direction:column; gap: 10px;
+    }
+    .checklist li{
+      display:flex; gap: 10px; align-items:flex-start;
+      color: var(--muted);
+      font-weight: 650;
+      line-height: 1.5;
+      font-size: 14px;
+    }
+    .check{
+      width: 22px; height: 22px; border-radius: 9px;
+      background: rgba(214,180,106,.14);
+      border:1px solid rgba(214,180,106,.35);
+      display:flex; align-items:center; justify-content:center;
+      color: rgba(242,213,154,.98);
+      flex: 0 0 auto;
+      margin-top: 1px;
+      font-size: 12px;
+    }
+    .priceAction{ margin-top: 14px; display:flex; gap: 10px; flex-wrap:wrap; }
+    .btnDark{
+      flex:1;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.04);
+      color: var(--text);
+      font-weight: 850;
+      cursor:pointer;
+      transition: .2s ease;
+      min-width: 150px;
+    }
+    .btnDark:hover{ border-color: rgba(214,180,106,.35); transform: translateY(-1px); }
+    .btnGold{
+      flex:1;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border:1px solid rgba(242,213,154,.55);
+      background: linear-gradient(180deg, rgba(214,180,106,.95), rgba(214,180,106,.62));
+      color:#121212;
+      font-weight: 950;
+      cursor:pointer;
+      transition: .2s ease;
+      min-width: 150px;
+    }
+    .btnGold:hover{ transform: translateY(-1px); filter:saturate(1.06); }
+
+    /* Testimonials */
+    .carousel{
+      display:grid; grid-template-columns: 1fr; gap: 14px;
+    }
+    .testGrid{
+      display:grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
+    }
+    .quoteCard{
+      border-radius: var(--radius2);
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.10);
+      padding: 16px;
+      min-height: 220px;
+      display:flex; flex-direction:column;
+      justify-content:space-between;
+      gap: 14px;
+      transition: transform .2s ease, border-color .2s ease;
+    }
+    .quoteCard:hover{
+      transform: translateY(-2px);
+      border-color: rgba(158,231,255,.25);
+    }
+    .stars{
+      color: rgba(242,213,154,.95);
+      font-weight: 900;
+      letter-spacing: .6px;
+      font-size: 13px;
+    }
+    .quoteText{
+      color: var(--muted);
+      line-height: 1.75;
+      font-weight: 650;
+      font-size: 14px;
+      margin: 0;
+    }
+    .person{
+      display:flex; align-items:center; justify-content:space-between; gap: 10px;
+      border-top: 1px solid rgba(255,255,255,.10);
+      padding-top: 12px;
+    }
+    .avatar{
+      width: 40px; height: 40px; border-radius: 16px;
+      border:1px solid rgba(255,255,255,.12);
+      background: linear-gradient(180deg, rgba(158,231,255,.18), rgba(214,180,106,.12));
+      display:flex; align-items:center; justify-content:center;
+      font-weight: 950;
+      color: rgba(255,255,255,.88);
+    }
+    .who{
+      display:flex; gap: 10px; align-items:center;
+    }
+    .person strong{ font-size: 14px; }
+    .person span{ display:block; color: var(--muted); font-size: 12px; margin-top:2px; }
+    .area{
+      color: rgba(158,231,255,.95);
+      font-weight: 900;
+      font-size: 12px;
+      border:1px solid rgba(158,231,255,.25);
+      background: rgba(158,231,255,.08);
+      padding: 8px 10px;
+      border-radius: 999px;
+      white-space:nowrap;
+    }
+
+    /* FAQ / Contact strip */
+    .ctaStrip{
+      border-radius: var(--radius2);
+      border: 1px solid rgba(255,255,255,.12);
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      box-shadow: var(--shadow);
+      padding: 18px;
+      display:flex; align-items:center; justify-content:space-between; gap: 14px; flex-wrap:wrap;
+    }
+    .ctaStrip h3{ margin:0; font-size: 18px; letter-spacing: -.2px; }
+    .ctaStrip p{ margin: 6px 0 0; color: var(--muted); line-height: 1.6; font-weight: 650; }
+    .stripLeft{ max-width: 70ch; }
+    .stripRight{ display:flex; gap: 10px; flex-wrap:wrap; align-items:center; }
+
+    /* Footer */
+    footer{
+      padding: 28px 0 40px;
+      color: var(--muted);
+    }
+    .footGrid{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 16px;
+      border-top: 1px solid rgba(255,255,255,.10);
+      padding-top: 18px;
+      align-items:flex-start;
+    }
+    .footLinks{ display:flex; gap: 14px; flex-wrap:wrap; }
+    .footLinks a{ color: var(--muted); font-weight: 700; font-size: 14px; }
+    .footLinks a:hover{ color: var(--text); }
+    .fine{
+      font-size: 12px;
+      line-height: 1.6;
+      margin-top: 10px;
+      color: rgba(255,255,255,.50);
+    }
+
+    /* Responsive */
+    @media (max-width: 980px){
+      .heroGrid{ grid-template-columns: 1fr; }
+      .pricingWrap{ grid-template-columns: 1fr; }
+      .testGrid{ grid-template-columns: 1fr; }
+      .grid3{ grid-template-columns: 1fr; }
+      .grid2{ grid-template-columns: 1fr; }
+      .footGrid{ grid-template-columns: 1fr; }
+      .navlinks{ display:none; }
+      .cta .ghost{ display:none; }
+      .hamburger{ display:flex; }
+      .mobileMenu{ display:block; }
+    }
+    @media (max-width: 560px){
+      .container{ width: min(var(--max), calc(100% - 26px)); }
+      .formGrid{ grid-template-columns: 1fr; }
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce){
+      *{ animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ✅ NAV -->
+  <header class="topbar">
+    <div class="container nav">
+      <a class="brand" href="#top" aria-label="Aurora Luxe Cleaning Home">
+        <div class="logo" aria-hidden="true">✨</div>
+        <div>
+          Aurora Luxe Cleaning
+          <small>Luxury Cleaning • NYC</small>
+        </div>
+      </a>
+
+      <nav class="navlinks" aria-label="Primary navigation">
+        <a href="#services">Services</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#testimonials">Testimonials</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="cta">
+        <a class="ghost" href="tel:+12125550123" aria-label="Call us">📞 (212) 555-0123</a>
+        <a class="pill" href="#contact">Request a Quote</a>
+        <button class="hamburger" aria-label="Open menu" id="hamburger">☰</button>
+      </div>
+    </div>
+
+    <!-- Mobile menu -->
+    <div class="container mobileMenu" id="mobileMenu">
+      <div class="menuInner">
+        <a href="#services">✨ Services</a>
+        <a href="#pricing">💎 Pricing</a>
+        <a href="#testimonials">⭐ Testimonials</a>
+        <a href="#contact">📍 Contact</a>
+        <div class="row">
+          <a class="ghost" href="tel:+12125550123">📞 Call</a>
+          <a class="pill" href="#contact">Request a Quote</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ✅ HERO -->
+    <section class="hero">
+      <div class="container heroGrid">
+        <div>
+          <div class="eyebrow"><span class="dot" aria-hidden="true"></span> Meticulous. Discreet. Elevated.</div>
+          <h1>
+            Luxury house cleaning<br />
+            for New York City homes
+          </h1>
+          <p class="lead">
+            Aurora Luxe Cleaning delivers premium, detail-first service—crafted for discerning homeowners and busy professionals across NYC.
+            Expect spotless kitchens, refreshed baths, and a finish that feels like a boutique hotel.
+          </p>
+
+          <div class="heroActions">
+            <a class="primary" href="#contact">Schedule a Luxury Clean</a>
+            <a class="ghost" href="#pricing">View Pricing</a>
+          </div>
+
+          <div class="heroMeta" aria-label="Highlights">
+            <div class="metaCard"><div class="icon">🧴</div><div>Premium products + finishing touches</div></div>
+            <div class="metaCard"><div class="icon">🕒</div><div>On-time windows & careful scheduling</div></div>
+            <div class="metaCard"><div class="icon">🛡️</div><div>Respectful, trained teams</div></div>
+          </div>
+        </div>
+
+        <!-- Quote / mini form -->
+        <aside class="sideCard" aria-label="Get a quote">
+          <div class="quoteTitle">
+            <div>
+              <strong style="font-size:16px;">Get an estimate</strong>
+              <div style="color:var(--muted); font-weight:650; margin-top:4px; font-size:13px;">
+                Tell us about your space
+              </div>
+            </div>
+            <div class="badge">Fast response</div>
+          </div>
+
+          <p class="quote">
+            We'll recommend the best plan for your home and confirm availability in NYC.
+            No pressure—just clarity.
+          </p>
+
+          <form id="quoteForm">
+            <div class="formGrid">
+              <div class="field">
+                <label for="name">Full Name</label>
+                <input id="name" name="name" autocomplete="name" placeholder="e.g., Sarah M." required />
+              </div>
+              <div class="field">
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" autocomplete="email" placeholder="you@domain.com" required />
+              </div>
+              <div class="field">
+                <label for="borough">Borough</label>
+                <select id="borough" name="borough" required>
+                  <option value="" selected disabled>Choose…</option>
+                  <option>Manhattan</option>
+                  <option>Brooklyn</option>
+                  <option>Queens</option>
+                  <option>Bronx</option>
+                  <option>Staten Island</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="frequency">Clean Frequency</label>
+                <select id="frequency" name="frequency" required>
+                  <option value="" selected disabled>Choose…</option>
+                  <option>One-time</option>
+                  <option>Weekly</option>
+                  <option>Bi-weekly</option>
+                  <option>Monthly</option>
+                </select>
+              </div>
+              <textarea id="notes" name="notes" placeholder="Tell us what matters most (e.g., deep clean, pet-friendly, fridge + oven, move-in/out)."></textarea>
+            </div>
+
+            <div class="formActions">
+              <button class="btnGold" type="submit">Request Quote 💛</button>
+              <div class="smallNote">
+                By submitting, you agree to be contacted about your request.
+                <br/>Typical reply: within 1 business day.
+              </div>
+            </div>
+
+            <div id="formResult" class="smallNote" style="margin-top:10px; color: rgba(242,213,154,.95); font-weight:800;"></div>
+          </form>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ✅ SERVICES -->
+    <section id="services">
+      <div class="container">
+        <div class="sectionHead">
+          <div>
+            <h2>Services designed for a flawless finish ✨</h2>
+            <p>
+              Choose a signature clean or combine add-ons for truly bespoke results.
+              Every visit includes careful organization, premium finishing, and attention to the details you notice.
+            </p>
+          </div>
+          <a class="ghost" href="#contact">Talk to a Specialist →</a>
+        </div>
+
+        <div class="grid3">
+          <article class="card">
+            <div class="cardTop">
+              <h3>Signature Luxury Clean</h3>
+              <span class="tag">Most Popular</span>
+            </div>
+            <p>
+              A thorough, elegant reset for kitchens, bathrooms, bedrooms, and living spaces—with a hotel-level finish.
+            </p>
+            <ul class="list">
+              <li>Deep kitchen</li>
+              <li>Bath refresh</li>
+              <li>Polished surfaces</li>
+              <li>Floors + detail</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="cardTop">
+              <h3>Deep Clean (Top-to-Bottom)</h3>
+              <span class="tag">Deep Reset</span>
+            </div>
+            <p>
+              Perfect for first visits, seasonal refreshes, or when you want everything addressed—corners included.
+            </p>
+            <ul class="list">
+              <li>Baseboards</li>
+              <li>Inside cabinets</li>
+              <li>Grout & fixtures</li>
+              <li>Inside appliances*</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="cardTop">
+              <h3>Move-In / Move-Out Clean</h3>
+              <span class="tag">Exit Ready</span>
+            </div>
+            <p>
+              Ensure a smooth transition. We focus on presentation and thoroughness for a landlord-friendly result.
+            </p>
+            <ul class="list">
+              <li>Detail touch-ups</li>
+              <li>Spotless finishes</li>
+              <li>Windows + tracks</li>
+              <li>High-touch areas</li>
+            </ul>
+          </article>
+        </div>
+
+        <div style="margin-top:14px;" class="grid2">
+          <article class="card" style="min-height: auto;">
+            <div class="cardTop">
+              <h3>Add-ons (Optional)</h3>
+              <span class="tag">Tailored</span>
+            </div>
+            <p>Upgrade your appointment with targeted extras.</p>
+            <ul class="list">
+              <li>Oven + stovetop</li>
+              <li>Fridge interior</li>
+              <li>Interior windows</li>
+              <li>Closet tidy</li>
+              <li>Pet-friendly care</li>
+            </ul>
+          </article>
+
+          <article class="card" style="min-height: auto;">
+            <div class="cardTop">
+              <h3>Discreet & Careful Teams</h3>
+              <span class="tag">Trusted</span>
+            </div>
+            <p>
+              We respect your schedule and privacy. Teams arrive prepared, work efficiently, and keep communication clear.
+            </p>
+            <ul class="list">
+              <li>Respectful entry</li>
+              <li>Flexible check-ins</li>
+              <li>Quality checks</li>
+              <li>Neat wrap-up</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ✅ PRICING -->
+    <section id="pricing">
+      <div class="container">
+        <div class="sectionHead">
+          <div>
+            <h2>Transparent luxury pricing 💎</h2>
+            <p>
+              Pricing depends on size, condition, and add-ons. These starting ranges give you a clear starting point.
+              Request a quote for an exact estimate.
+            </p>
+          </div>
+          <a class="ghost" href="#contact">Get Exact Rates →</a>
+        </div>
+
+        <div class="pricingWrap">
+          <article class="priceCard">
+            <div class="priceHead">
+              <div class="priceTitle">
+                <strong>One-Time Refresh</strong>
+                <span>Perfect before events</span>
+              </div>
+              <span class="tag">Starter</span>
+            </div>
+
+            <div class="price">$249 <small>from</small></div>
+            <div class="divider"></div>
+
+            <ul class="checklist">
+              <li><span class="check">✓</span> Kitchen + bathroom essentials</li>
+              <li><span class="check">✓</span> Dusting, vacuuming, and polishing</li>
+              <li><span class="check">✓</span> Living areas refreshed & organized</li>
+            </ul>
+
+            <div class="priceAction">
+              <button class="btnDark" type="button" onclick="prefillPricing('One-Time Refresh')">Choose</button>
+            </div>
+          </article>
+
+          <article class="priceCard featured">
+            <div class="priceHead">
+              <div class="priceTitle">
+                <strong>Signature Luxury Clean</strong>
+                <span>Most booked in NYC</span>
+              </div>
+              <span class="tag" style="border-color: rgba(214,180,106,.45); color: rgba(242,213,154,.98); background: rgba(214,180,106,.10);">Featured</span>
+            </div>
+
+            <div class="price">$339 <small>from</small></div>
+            <div class="divider"></div>
+
+            <ul class="checklist">
+              <li><span class="check">✓</span> Deep-cleaned kitchen + bath focus</li>
+              <li><span class="check">✓</span> Detail finish: high-touch + corners</li>
+              <li><span class="check">✓</span> Interior window & fixture care*</li>
+            </ul>
+
+            <div class="priceAction">
+              <button class="btnGold" type="button" onclick="prefillPricing('Signature Luxury Clean')">Get Quote</button>
+            </div>
+          </article>
+
+          <article class="priceCard">
+            <div class="priceHead">
+              <div class="priceTitle">
+                <strong>Deep Clean+</strong>
+                <span>Top-to-bottom reset</span>
+              </div>
+              <span class="tag">Premium</span>
+            </div>
+
+            <div class="price">$449 <small>from</small></div>
+            <div class="divider"></div>
+
+            <ul class="checklist">
+              <li><span class="check">✓</span> Baseboards, blinds, and detail work</li>
+              <li><span class="check">✓</span> Grout & fixture precision care</li>
+              <li><span class="check">✓</span> Inside appliances option*</li>
+            </ul>
+
+            <div class="priceAction">
+              <button class="btnDark" type="button" onclick="prefillPricing('Deep Clean+')">Choose</button>
+            </div>
+          </article>
+        </div>
+
+        <p class="fine" style="margin-top: 14px;">
+          *Add-ons may vary by building access and condition. We confirm all details during your estimate.
+        </p>
+      </div>
+    </section>
+
+    <!-- ✅ TESTIMONIALS -->
+    <section id="testimonials">
+      <div class="container">
+        <div class="sectionHead">
+          <div>
+            <h2>Clients call it "hotel-level immaculate" ⭐</h2>
+            <p>
+              Real results from NYC homes—focused on trust, thoroughness, and consistent quality.
+            </p>
+          </div>
+          <a class="ghost" href="#contact">Join Our List →</a>
+        </div>
+
+        <div class="testGrid">
+          <article class="quoteCard">
+            <div>
+              <div class="stars">★★★★★</div>
+              <p class="quoteText">
+                "They treated our apartment like a luxury property. Every surface looked intentional—no shortcuts, no mess."
+              </p>
+            </div>
+            <div class="person">
+              <div class="who">
+                <div class="avatar" aria-hidden="true">SM</div>
+                <div>
+                  <strong>Sarah M.</strong>
+                  <span>Manhattan • Signature Clean</span>
+                </div>
+              </div>
+              <div class="area">Upper East Side</div>
+            </div>
+          </article>
+
+          <article class="quoteCard">
+            <div>
+              <div class="stars">★★★★★</div>
+              <p class="quoteText">
+                "The deep clean was unreal. Our kitchen and bathrooms look brand new. Super respectful and professional."
+              </p>
+            </div>
+            <div class="person">
+              <div class="who">
+                <div class="avatar" aria-hidden="true">JL</div>
+                <div>
+                  <strong>Jason L.</strong>
+                  <span>Brooklyn • Deep Clean+</span>
+                </div>
+              </div>
+              <div class="area">Fort Greene</div>
+            </div>
+          </article>
+
+          <article class="quoteCard">
+            <div>
+              <div class="stars">★★★★★</div>
+              <p class="quoteText">
+                "On time, detail-focused, and communication was excellent. It's the first cleaning service we've kept."
+              </p>
+            </div>
+            <div class="person">
+              <div class="who">
+                <div class="avatar" aria-hidden="true">AR</div>
+                <div>
+                  <strong>Amy R.</strong>
+                  <span>Queens • Monthly Plan</span>
+                </div>
+              </div>
+              <div class="area">Astoria</div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ✅ CONTACT CTA -->
+    <section id="contact" style="padding-top: 0;">
+      <div class="container">
+        <div class="ctaStrip">
+          <div class="stripLeft">
+            <h3>Ready for luxury cleaning in NYC?</h3>
+            <p>
+              Tell us your borough + frequency and we'll recommend the right plan—fast, clear, and tailored.
+            </p>
+          </div>
+          <div class="stripRight">
+            <a class="pill" href="#top" onclick="scrollToQuote()">✨ Request a Quote</a>
+            <a class="ghost" href="tel:+12125550123">📞 (212) 555-0123</a>
+          </div>
+        </div>
+        <footer>
+          <div class="footGrid">
+            <div>
+              <div class="brand" style="gap:10px;">
+                <div class="logo" aria-hidden="true">✨</div>
+                <div>
+                  Aurora Luxe Cleaning
+                  <small>Luxury Cleaning • NYC</small>
+                </div>
+              </div>
+              <div class="fine">
+                © <span id="year"></span> Aurora Luxe Cleaning. All rights reserved.
+                <br/>Serving Manhattan, Brooklyn, Queens, the Bronx, and Staten Island.
+              </div>
+            </div>
+            <div>
+              <div class="footLinks" aria-label="Footer links">
+                <a href="#services">Services</a>
+                <a href="#pricing">Pricing</a>
+                <a href="#testimonials">Testimonials</a>
+                <a href="#contact">Contact</a>
+              </div>
+              <div class="fine">
+                Want help customizing this site with your logo, exact pricing, or scheduling links?
+                Tell me your brand name + service areas.
+              </div>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Mobile menu toggle
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    let mobileOpen = false;
+
+    hamburger?.addEventListener('click', () => {
+      mobileOpen = !mobileOpen;
+      mobileMenu.style.display = mobileOpen ? 'block' : 'none';
+      if(mobileOpen) mobileMenu.scrollIntoView({block:'nearest', behavior:'smooth'});
+    });
+
+    // Set year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Prefill quote request text based on pricing selection
+    function prefillPricing(packageName){
+      const notes = document.getElementById('notes');
+      const frequency = document.getElementById('frequency');
+
+      if(notes){
+        notes.value = `Interested in: ${packageName}. `;
+      }
+      // friendly defaults
+      if(frequency && !frequency.value){
+        frequency.value = (packageName.includes('One-Time')) ? 'One-time' : 'Monthly';
+      }
+      document.getElementById('top').scrollIntoView({behavior:'smooth', block:'start'});
+      setTimeout(() => {
+        const el = document.getElementById('name');
+        el?.focus();
+      }, 350);
+    }
+
+    // Scroll to quote form
+    function scrollToQuote(){
+      document.getElementById('top').scrollIntoView({behavior:'smooth', block:'start'});
+      setTimeout(()=> document.getElementById('name')?.focus(), 350);
+    }
+
+    // Mock form submission
+    const form = document.getElementById('quoteForm');
+    const result = document.getElementById('formResult');
+
+    form?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      result.textContent = `Thanks, ${name || 'there'}! Your request is ready—connect with us to confirm your quote. ✅`;
+      // In a real build, replace with fetch() to your backend or form service.
+    });
+  </script>
+</body>
+</html>
